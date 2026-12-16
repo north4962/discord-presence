@@ -1,0 +1,24 @@
+[package]
+name = "discord-presence"
+version = "0.1.0"
+edition = "2021"
+description = "設定ファイルで表示内容を切り替えられる、Discord Rich Presence 汎用ツール"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+sysinfo = "0.33"
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Foundation",
+    "Media_Control",
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[profile.release]
+strip = true
+lto = true
