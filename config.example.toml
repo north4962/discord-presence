@@ -1,0 +1,61 @@
+# discord-presence 設定ファイルの例
+# このファイルを config.toml という名前でコピーして編集してください。
+
+# Discord Developer Portal (https://discord.com/developers/applications) で
+# 「New Application」を作り、その Application ID を入れます。
+# アプリの名前が「〇〇をプレイ中」の〇〇として表示されます。
+client_id = "000000000000000000"
+
+# 何秒ごとに情報を取り直すか(5 秒未満は 5 秒になります)
+interval_secs = 15
+
+# ───────── 表示ソース ─────────
+# 使わないソースは enabled = false にすると情報を取りに行きません。
+
+[sources.window]        # 前面のウィンドウ → {window.app} {window.title} {window.process}
+enabled = true
+# このアプリが前面のときはウィンドウ情報を出さない(ブラウザなど見られたくないもの)
+ignore = ["explorer.exe", "msedge.exe", "chrome.exe", "firefox.exe", "Discord.exe"]
+strip_title_suffixes = [" - Visual Studio Code", " - Zed", " - Blender"]
+
+[sources.window.aliases]  # プロセス名 → 表示名
+"Code.exe" = "VS Code"
+"Zed.exe" = "Zed"
+"WINWORD.EXE" = "Word"
+"EXCEL.EXE" = "Excel"
+
+[sources.media]         # 再生中の曲 → {media.title} {media.artist} {media.album} {media.status} {media.player}
+enabled = true
+show_paused = false
+
+[sources.system]        # PC の状態 → {system.cpu} {system.mem} {system.mem_used_gb} {system.mem_total_gb} {system.uptime} {system.os} {system.host}
+enabled = true
+
+# ───────── 表示内容 ─────────
+# 各欄は候補のリストです。上から順に試し、{…} がすべて埋まった最初の行が使われます。
+# 例えば曲が流れていなければ {media.title} が埋まらないので、次の候補に進みます。
+# `discord-presence --fields` で、いま使えるキーと値を確認できます。
+
+[display]
+details = [
+  "🎵 {media.title}",
+  "{window.app} で作業中",
+  "PC を使用中",
+]
+state = [
+  "{media.artist}",
+  "{window.title}",
+  "CPU {system.cpu}% / メモリ {system.mem}%",
+]
+
+# 画像は Developer Portal の「Rich Presence → Art Assets」にアップロードした名前、または https:// の URL
+# large_image = ["logo"]
+large_text = ["CPU {system.cpu}% / メモリ {system.mem}% / 起動から {system.uptime}"]
+
+# 経過時間: "none" / "since_start"(ツール起動から) / "since_change"(details が変わってから)
+timestamp = "since_change"
+
+# ボタン(最大 2 個)。ボタンは自分の画面では押せず、他の人から見たときだけ押せます。
+# [[display.buttons]]
+# label = "GitHub"
+# url = "https://github.com/your-name"
